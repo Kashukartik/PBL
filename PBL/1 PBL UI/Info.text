@@ -1,0 +1,13 @@
+Customer 
+    username: 'KartikS',
+    password: 'Kartiksingh@12345',
+    email: 'Kartiksingh@gmail.com',
+    mobile: '9876543210',
+    adhaar: '987654321987'
+
+
+Admin
+    username: 'admin',
+    email: 'admin@railway.com',
+    mobile: '9999999999',
+    password: 'Admin@123'

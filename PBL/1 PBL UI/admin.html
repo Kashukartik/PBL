@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - Railway Management</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <h1>🚂 Railway Admin Portal</h1>
+        <div class="user-info">
+            <span>Admin: <strong id="adminUser">Administrator</strong></span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('home')">Home</button>
+            <button class="tab" onclick="showTab('register')">Register Train</button>
+            <button class="tab" onclick="showTab('profile')">Profile</button>
+        </div>
+
+        <!-- Home Section -->
+        <div id="home" class="content-section active">
+            <h2>Admin Dashboard</h2>
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Registered Trains</h3>
+                    <div class="value" id="totalTrains">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Customers</h3>
+                    <div class="value" id="totalCustomers">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Bookings</h3>
+                    <div class="value" id="totalBookings">0</div>
+                </div>
+            </div>
+
+            <!-- Tickets by Class -->
+            <h3>Tickets Booked Per Class</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Number of Tickets</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>First Class</td>
+                            <td id="adminFirstClass">0</td>
+                        </tr>
+                        <tr>
+                            <td>AC Tier 1</td>
+                            <td id="adminAcTier1">0</td>
+                        </tr>
+                        <tr>
+                            <td>AC Tier 2</td>
+                            <td id="adminAcTier2">0</td>
+                        </tr>
+                        <tr>
+                            <td>Tatkal</td>
+                            <td id="adminTatkal">0</td>
+                        </tr>
+                        <tr>
+                            <td>Sleeper</td>
+                            <td id="adminSleeper">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Sales Per Quarter -->
+            <h3>Sales Per Quarter</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Quarter</th>
+                            <th>Total Bookings</th>
+                            <th>Revenue (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Q1 (Jan-Mar)</td>
+                            <td id="adminQ1Bookings">0</td>
+                            <td id="adminQ1Revenue">0</td>
+                        </tr>
+                        <tr>
+                            <td>Q2 (Apr-Jun)</td>
+                            <td id="adminQ2Bookings">0</td>
+                            <td id="adminQ2Revenue">0</td>
+                        </tr>
+                        <tr>
+                            <td>Q3 (Jul-Sep)</td>
+                            <td id="adminQ3Bookings">0</td>
+                            <td id="adminQ3Revenue">0</td>
+                        </tr>
+                        <tr>
+                            <td>Q4 (Oct-Dec)</td>
+                            <td id="adminQ4Bookings">0</td>
+                            <td id="adminQ4Revenue">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Customer Table -->
+            <h3>Customer Information</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Mobile</th>
+                            <th>Number of Tickets Booked</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customerTableBody">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 40px;">No customers registered yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Register Train Section -->
+        <div id="register" class="content-section">
+            <h2>Register New Train</h2>
+            <div id="trainSuccess" class="success-message"></div>
+            
+            <form id="trainForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="trainName">Train Name *</label>
+                        <input type="text" id="trainName">
+                        <div class="error-message" id="trainNameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainSeats">Number of Seats *</label>
+                        <input type="number" id="trainSeats" min="1">
+                        <div class="error-message" id="trainSeatsError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainFrom">From Station *</label>
+                        <select id="trainFrom">
+                            <option value="">Select Station</option>
+                            <option value="Mumbai Central">Mumbai Central</option>
+                            <option value="Delhi Junction">Delhi Junction</option>
+                            <option value="Bangalore City">Bangalore City</option>
+                            <option value="Chennai Central">Chennai Central</option>
+                            <option value="Kolkata">Kolkata</option>
+                            <option value="Pune Junction">Pune Junction</option>
+                            <option value="Ahmedabad">Ahmedabad</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                        </select>
+                        <div class="error-message" id="trainFromError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainTo">To Station *</label>
+                        <select id="trainTo">
+                            <option value="">Select Station</option>
+                            <option value="Mumbai Central">Mumbai Central</option>
+                            <option value="Delhi Junction">Delhi Junction</option>
+                            <option value="Bangalore City">Bangalore City</option>
+                            <option value="Chennai Central">Chennai Central</option>
+                            <option value="Kolkata">Kolkata</option>
+                            <option value="Pune Junction">Pune Junction</option>
+                            <option value="Ahmedabad">Ahmedabad</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                        </select>
+                        <div class="error-message" id="trainToError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainOwnership">Ownership *</label>
+                        <select id="trainOwnership">
+                            <option value="">Select Ownership</option>
+                            <option value="Indian Railways">Indian Railways</option>
+                            <option value="Private">Private</option>
+                            <option value="Joint Venture">Joint Venture</option>
+                        </select>
+                        <div class="error-message" id="trainOwnershipError"></div>
+                    </div>
+                </div>
+                <button type="button" class="btn" onclick="registerTrain()">Register Train</button>
+            </form>
+
+            <!-- Registered Trains Table -->
+            <h3>Registered Trains</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Train ID</th>
+                            <th>Train Name</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Seats</th>
+                            <th>Ownership</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trainsTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 40px;">No trains registered yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div id="profile" class="content-section">
+            <h2>Admin Profile</h2>
+            <div id="profileSuccess" class="success-message"></div>
+            
+            <form id="profileForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="profileUsername">Username *</label>
+                        <input type="text" id="profileUsername">
+                        <div class="error-message" id="profileUsernameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileEmail">Email *</label>
+                        <input type="email" id="profileEmail">
+                        <div class="error-message" id="profileEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileMobile">Mobile Number *</label>
+                        <input type="text" id="profileMobile" maxlength="10">
+                        <div class="error-message" id="profileMobileError"></div>
+                    </div>
+                </div>
+                <button type="button" class="btn" onclick="updateAdminProfile()">Update Profile</button>
+            </form>
+
+            <hr style="margin: 40px 0; border: none; border-top: 2px solid #e0e0e0;">
+
+            <h3>Change Password</h3>
+            <div id="passwordSuccess" class="success-message"></div>
+            
+            <form id="passwordForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password *</label>
+                        <input type="password" id="currentPassword">
+                        <div class="error-message" id="currentPasswordError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">New Password *</label>
+                        <input type="password" id="newPassword">
+                        <div class="error-message" id="newPasswordError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword">
+                        <div class="error-message" id="confirmPasswordError"></div>
+                    </div>
+                </div>
+                <button type="button" class="btn" onclick="updateAdminPassword()">Change Password</button>
+            </form>
+
+            <hr style="margin: 40px 0; border: none; border-top: 2px solid #e0e0e0;">
+
+            <h3 style="color: #e74c3c;">Danger Zone</h3>
+            <p style="margin-bottom: 15px; color: #666;">Deleting your account is permanent and cannot be undone.</p>
+            <button class="btn btn-danger" onclick="deleteAdminAccount()">Delete Account</button>
+        </div>
+    </div>
+
+    <!-- Delete Customer Modal -->
+    <div id="deleteCustomerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Delete Customer</h2>
+            </div>
+            <p>Are you sure you want to delete this customer?</p>
+            <p style="margin-top: 10px;"><strong>Customer ID: <span id="deleteCustomerId"></span></strong></p>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmDeleteCustomer()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

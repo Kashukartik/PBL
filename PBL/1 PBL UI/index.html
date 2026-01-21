@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Authentication</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Page -->
+        <div id="loginPage" class="page active">
+            <h2>Customer Login</h2>
+            <div id="loginSuccess" class="success-message"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" name="username">
+                    <div class="error-message" id="loginUsernameError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password">
+                    <div class="error-message" id="loginPasswordError"></div>
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+            <div class="switch-link">
+                Don't have an account? <a href="#" onclick="showRegister(); return false;">Register here</a>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="registerPage" class="page">
+            <h2>Customer Registration</h2>
+            <div id="registerSuccess" class="success-message"></div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regUsername">Username</label>
+                    <input type="text" id="regUsername" name="username">
+                    <div class="error-message" id="regUsernameError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" name="password">
+                    <div class="error-message" id="regPasswordError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" name="confirmPassword">
+                    <div class="error-message" id="regConfirmPasswordError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" name="email">
+                    <div class="error-message" id="regEmailError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="regMobile">Mobile Number</label>
+                    <input type="text" id="regMobile" name="mobile" maxlength="10">
+                    <div class="error-message" id="regMobileError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="regAdhaar">Aadhaar Number</label>
+                    <input type="text" id="regAdhaar" name="adhaar">
+                    <div class="error-message" id="regAdhaarError"></div>
+                </div>
+                <button type="submit" class="btn">Register</button>
+            </form>
+            <div class="switch-link">
+                Already have an account? <a href="#" onclick="showLogin(); return false;">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>

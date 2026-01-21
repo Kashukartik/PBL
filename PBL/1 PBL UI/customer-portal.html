@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Portal - Railway Booking</title>
+    <link rel="stylesheet" href="customer-portal.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <h1>🚂 Railway Booking Portal</h1>
+        <div class="user-info">
+            <span>Welcome, <strong id="currentUser">User</strong></span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('home')">Home</button>
+            <button class="tab" onclick="showTab('book')">Book Ticket</button>
+            <button class="tab" onclick="showTab('view')">View Tickets</button>
+            <button class="tab" onclick="showTab('update')">Update Details</button>
+        </div>
+
+        <!-- Home Section -->
+        <div id="home" class="content-section active">
+            <h2 style="margin-bottom: 30px;">Dashboard</h2>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Tickets Booked</h3>
+                    <div class="value" id="totalTickets">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Upcoming Journeys</h3>
+                    <div class="value" id="upcomingJourneys">0</div>
+                </div>
+            </div>
+
+            <!-- Tickets by Class -->
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">Tickets Booked Per Class</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Number of Tickets</th>
+                        </tr>
+                    </thead>
+                    <tbody id="classTable">
+                        <tr>
+                            <td>First Class</td>
+                            <td id="firstClass">0</td>
+                        </tr>
+                        <tr>
+                            <td>AC Tier 1</td>
+                            <td id="acTier1">0</td>
+                        </tr>
+                        <tr>
+                            <td>AC Tier 2</td>
+                            <td id="acTier2">0</td>
+                        </tr>
+                        <tr>
+                            <td>Tatkal</td>
+                            <td id="tatkal">0</td>
+                        </tr>
+                        <tr>
+                            <td>Sleeper</td>
+                            <td id="sleeper">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Sales Per Quarter -->
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">Sales Per Quarter</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Quarter</th>
+                            <th>Total Bookings</th>
+                            <th>Revenue (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="quarterTable">
+                        <tr>
+                            <td>Q1 (Jan-Mar)</td>
+                            <td id="q1Bookings">0</td>
+                            <td id="q1Revenue">0</td>
+                        </tr>
+                        <tr>
+                            <td>Q2 (Apr-Jun)</td>
+                            <td id="q2Bookings">0</td>
+                            <td id="q2Revenue">0</td>
+                        </tr>
+                        <tr>
+                            <td>Q3 (Jul-Sep)</td>
+                            <td id="q3Bookings">0</td>
+                            <td id="q3Revenue">0</td>
+                        </tr>
+                        <tr>
+                            <td>Q4 (Oct-Dec)</td>
+                            <td id="q4Bookings">0</td>
+                            <td id="q4Revenue">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Book Ticket Section -->
+        <div id="book" class="content-section">
+            <h2 style="margin-bottom: 30px;">Book Train Ticket</h2>
+            <div id="bookingSuccess" class="success-message"></div>
+
+            <div id="bookingForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="userId">User ID</label>
+                        <input type="text" id="userId" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookName">Name *</label>
+                        <input type="text" id="bookName">
+                        <div class="error-message" id="bookNameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookMobile">Mobile *</label>
+                        <input type="text" id="bookMobile" maxlength="10">
+                        <div class="error-message" id="bookMobileError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookAge">Age *</label>
+                        <input type="number" id="bookAge" min="1" max="120">
+                        <div class="error-message" id="bookAgeError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookDate">Journey Date *</label>
+                        <input type="date" id="bookDate">
+                        <div class="error-message" id="bookDateError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="boardingStation">Boarding Station *</label>
+                        <select id="boardingStation">
+                            <option value="">Select Station</option>
+                            <option value="Mumbai Central">Mumbai Central</option>
+                            <option value="Delhi Junction">Delhi Junction</option>
+                            <option value="Bangalore City">Bangalore City</option>
+                            <option value="Chennai Central">Chennai Central</option>
+                            <option value="Kolkata">Kolkata</option>
+                            <option value="Pune Junction">Pune Junction</option>
+                            <option value="Ahmedabad">Ahmedabad</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                        </select>
+                        <div class="error-message" id="boardingStationError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="destinationStation">Destination Station *</label>
+                        <select id="destinationStation">
+                            <option value="">Select Station</option>
+                            <option value="Mumbai Central">Mumbai Central</option>
+                            <option value="Delhi Junction">Delhi Junction</option>
+                            <option value="Bangalore City">Bangalore City</option>
+                            <option value="Chennai Central">Chennai Central</option>
+                            <option value="Kolkata">Kolkata</option>
+                            <option value="Pune Junction">Pune Junction</option>
+                            <option value="Ahmedabad">Ahmedabad</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                        </select>
+                        <div class="error-message" id="destinationStationError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="ticketCategory">Ticket Category *</label>
+                        <select id="ticketCategory">
+                            <option value="">Select Category</option>
+                            <option value="First Class">First Class</option>
+                            <option value="AC Tier 1">AC Tier 1</option>
+                            <option value="AC Tier 2">AC Tier 2</option>
+                            <option value="Tatkal">Tatkal</option>
+                            <option value="Sleeper">Sleeper</option>
+                        </select>
+                        <div class="error-message" id="ticketCategoryError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainSelect">Available Trains *</label>
+                        <select id="trainSelect">
+                            <option value="">Select Train</option>
+                        </select>
+                        <div class="error-message" id="trainSelectError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="numTickets">Number of Tickets *</label>
+                        <input type="number" id="numTickets" min="1" max="6" value="1">
+                        <div class="error-message" id="numTicketsError"></div>
+                    </div>
+                </div>
+                <button class="btn" onclick="submitBooking()">Book Ticket</button>
+            </div>
+
+            <!-- Confirmation Display (Hidden initially) -->
+            <div id="confirmationDisplay" style="display: none;">
+                <div class="confirmation-card">
+                    <h3>✓ Booking Confirmed!</h3>
+                    <div class="confirmation-detail">
+                        <span class="label">Booking ID:</span>
+                        <span class="value" id="confBookingId"></span>
+                    </div>
+                    <div class="confirmation-detail">
+                        <span class="label">User ID:</span>
+                        <span class="value" id="confUserId"></span>
+                    </div>
+                    <div class="confirmation-detail">
+                        <span class="label">Train ID:</span>
+                        <span class="value" id="confTrainId"></span>
+                    </div>
+                    <div class="confirmation-detail">
+                        <span class="label">Train Name:</span>
+                        <span class="value" id="confTrainName"></span>
+                    </div>
+                    <div class="confirmation-detail">
+                        <span class="label">Passenger Name:</span>
+                        <span class="value" id="confName"></span>
+                    </div>
+                    <div class="confirmation-detail">
+                        <span class="label">Boarding Station:</span>
+                        <span class="value" id="confBoarding"></span>
+                    </div>
+                    <div class="confirmation-detail">
+                        <span class="label">Destination Station:</span>
+                        <span class="value" id="confDestination"></span>
+                    </div>
+                    <div class="confirmation-detail">
+                        <span class="label">Journey Date:</span>
+                        <span class="value" id="confDate"></span>
+                    </div>
+                    <div class="confirmation-detail">
+                        <span class="label">Class:</span>
+                        <span class="value" id="confClass"></span>
+                    </div>
+                    <div class="confirmation-detail">
+                        <span class="label">Number of Tickets:</span>
+                        <span class="value" id="confNumTickets"></span>
+                    </div>
+                </div>
+                <button class="btn" onclick="bookAnother()" style="margin-top: 20px;">Book Another Ticket</button>
+            </div>
+        </div>
+
+        <!-- View Tickets Section -->
+        <div id="view" class="content-section">
+            <h2 style="margin-bottom: 30px;">My Tickets</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Train ID</th>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Boarding</th>
+                            <th>Destination</th>
+                            <th>Departure</th>
+                            <th>Arrival</th>
+                            <th>Tickets</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ticketsTableBody">
+                        <tr>
+                            <td colspan="10" style="text-align: center; padding: 40px;">No tickets booked yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Update Details Section -->
+        <div id="update" class="content-section">
+            <h2 style="margin-bottom: 30px;">Update Profile Details</h2>
+            <div id="updateSuccess" class="success-message"></div>
+
+            <form id="updateForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="updateEmail">Email *</label>
+                        <input type="email" id="updateEmail">
+                        <div class="error-message" id="updateEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="updateMobile">Mobile Number *</label>
+                        <input type="text" id="updateMobile" maxlength="10">
+                        <div class="error-message" id="updateMobileError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="updateAddress">Address</label>
+                        <input type="text" id="updateAddress">
+                        <div class="error-message" id="updateAddressError"></div>
+                    </div>
+                </div>
+                <button type="button" class="btn" onclick="updateProfile()">Update Profile</button>
+            </form>
+
+            <hr style="margin: 40px 0; border: none; border-top: 2px solid #e0e0e0;">
+
+            <h3 style="margin-bottom: 20px;">Change Password</h3>
+            <div id="passwordSuccess" class="success-message"></div>
+
+            <form id="passwordForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password *</label>
+                        <input type="password" id="currentPassword">
+                        <div class="error-message" id="currentPasswordError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">New Password *</label>
+                        <input type="password" id="newPassword">
+                        <div class="error-message" id="newPasswordError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmNewPassword">Confirm New Password *</label>
+                        <input type="password" id="confirmNewPassword">
+                        <div class="error-message" id="confirmNewPasswordError"></div>
+                    </div>
+                </div>
+                <button type="button" class="btn" onclick="updatePassword()">Change Password</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cancel Confirmation Modal -->
+    <div id="cancelModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cancel Ticket</h2>
+            </div>
+            <p>Are you sure you want to cancel this ticket?</p>
+            <p style="margin-top: 10px;"><strong>Ticket ID: <span id="cancelTicketId"></span></strong></p>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCancelModal()">No, Keep It</button>
+                <button class="btn btn-danger" onclick="confirmCancel()">Yes, Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="customer-portal.js"></script>
+</body>
+</html>
